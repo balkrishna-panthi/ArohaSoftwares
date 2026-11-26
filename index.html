@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#191a2d">
+  <meta name="description" content="Aroha Softwares grows ambitious ideas into thoughtful digital products, software, and experiences.">
+  <title>Aroha Softwares — Ideas take root here</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f6f7f5;
+      --ink: #171a20;
+      --muted: #737982;
+      --line: #e5e8e4;
+      --blue: #5368f5;
+      --blue-deep: #3648d5;
+      --lime: #d3f66b;
+      --dark: #171a22;
+      --container: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(var(--container), calc(100% - 64px)); margin: 0 auto; }
+
+    .announcement {
+      min-height: 36px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 9px;
+      color: #e9ebff;
+      background: #22264b;
+      font-size: 11px;
+      letter-spacing: .025em;
+    }
+    .announcement strong { color: var(--lime); font-weight: 650; }
+    .announcement svg { width: 13px; height: 13px; }
+
+    header {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      border-bottom: 1px solid rgba(30, 35, 40, .07);
+      background: rgba(246, 247, 245, .88);
+      backdrop-filter: blur(18px);
+    }
+    .nav {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 760; letter-spacing: -.065em; }
+    .brand-mark { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 10px; background: var(--blue); box-shadow: 0 5px 13px rgba(83, 104, 245, .25); }
+    .brand-mark svg { width: 19px; height: 19px; }
+    .brand span:last-child { color: #797e87; font-weight: 500; letter-spacing: -.055em; }
+    .nav-links { display: flex; align-items: center; gap: 35px; color: #515660; font-size: 12px; font-weight: 570; }
+    .nav-links a:not(.nav-cta):hover { color: var(--blue); }
+    .nav-cta, .button {
+      display: inline-flex;
+      min-height: 44px;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      padding: 0 19px;
+      border-radius: 9px;
+      background: var(--ink);
+      color: white;
+      font-size: 12px;
+      font-weight: 650;
+      transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+    .nav-cta:hover, .button:hover { transform: translateY(-2px); background: var(--blue); box-shadow: 0 8px 22px rgba(83, 104, 245, .2); }
+    .button svg, .nav-cta svg { width: 15px; height: 15px; }
+    .menu-toggle { display: none; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 9px; background: transparent; color: var(--ink); cursor: pointer; }
+
+    .hero { position: relative; isolation: isolate; overflow: hidden; padding: 78px 0 70px; background: radial-gradient(ellipse at 73% 48%, #303354 0, #22243d 32%, transparent 67%), #191a2d; color: #fbf8f2; }
+    .hero::before { content: ""; position: absolute; z-index: -1; width: 600px; height: 600px; top: -250px; right: 2%; border: 1px solid rgba(211,246,107,.13); border-radius: 50%; box-shadow: 0 0 0 42px rgba(211,246,107,.025), 0 0 0 95px rgba(211,246,107,.02); pointer-events: none; }
+    .hero::after { content: ""; position: absolute; z-index: -1; inset: 0; background-image: radial-gradient(rgba(255,255,255,.16) .7px, transparent .7px); background-size: 19px 19px; opacity: .14; mask-image: linear-gradient(90deg, transparent 0%, #000 100%); pointer-events: none; }
+    .hero-grid { display: grid; grid-template-columns: .95fr 1.05fr; align-items: center; gap: 24px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: #d3d5e0; font-size: 10px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    .eyebrow-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 5px rgba(211,246,107,.12), 0 0 18px rgba(211,246,107,.8); }
+    h1 { max-width: 610px; margin: 27px 0 23px; font-size: clamp(59px, 7.3vw, 96px); line-height: .91; letter-spacing: -.085em; font-weight: 720; }
+    h1 .accent { display: block; color: #ff9a83; font-family: Georgia, "Times New Roman", serif; font-size: 1.02em; font-weight: 500; font-style: italic; letter-spacing: -.09em; }
+    .hero-copy { max-width: 430px; margin: 0; color: #c4c6d3; font-size: 14px; line-height: 1.85; }
+    .hero-actions { display: flex; align-items: center; gap: 22px; margin-top: 30px; }
+    .button-primary { min-height: 50px; padding: 0 20px; background: var(--lime); color: #202238; }
+    .button-primary:hover { background: #fff; color: #202238; box-shadow: 0 8px 26px rgba(211,246,107,.16); }
+    .text-link { display: inline-flex; align-items: center; gap: 8px; color: #454b54; font-size: 12px; font-weight: 650; }
+    .hero .text-link { color: #f0eef2; }
+    .text-link svg { width: 15px; height: 15px; transition: transform .2s ease; }
+    .text-link:hover svg { transform: translateX(4px); }
+    .hero-proof { display: flex; align-items: center; gap: 10px; margin-top: 35px; color: #a9abba; font-size: 10px; }
+    .hero-proof-mark { width: 25px; height: 25px; display: grid; place-items: center; border-radius: 50%; background: var(--lime); color: #252740; font-size: 14px; }
+
+    .visual-wrap { position: relative; min-height: 495px; display: grid; place-items: center; }
+    .hero-graphic { position: relative; z-index: 1; width: min(590px, 118%); filter: drop-shadow(0 32px 38px rgba(8, 8, 20, .25)); }
+    .hero-graphic svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .garden-orbit { transform-origin: 300px 260px; animation: orbit-turn 42s linear infinite; }
+    .garden-stem { transform-origin: 300px 300px; animation: stem-sway 6s ease-in-out infinite; }
+    .garden-leaf { transform-box: fill-box; transform-origin: bottom center; animation: leaf-sway 4.5s ease-in-out infinite alternate; }
+    .garden-leaf:nth-child(even) { animation-delay: -2s; }
+    .garden-card { transform-box: fill-box; transform-origin: center; animation: card-drift 6s ease-in-out infinite; }
+    .garden-card.card-two { animation-delay: -2.7s; }
+    .garden-card.card-three { animation-delay: -4s; }
+    .orbit-label { fill: #d9daeb; font: 700 10px Inter, "Segoe UI", sans-serif; letter-spacing: 2px; }
+    @keyframes orbit-turn { to { transform: rotate(360deg); } }
+    @keyframes stem-sway { 0%, 100% { transform: rotate(-1deg); } 50% { transform: rotate(1deg) translateY(-3px); } }
+    @keyframes leaf-sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+    @keyframes card-drift { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+    .project-art.finance { background: radial-gradient(ellipse at 68% 28%, #fff8df 0 8%, transparent 32%), linear-gradient(135deg, #dce5ff, #d7d1ff 55%, #f6d8e6); }
+    .project-art.health { background: radial-gradient(ellipse at 25% 80%, #b8e8d4, transparent 38%), linear-gradient(145deg, #e1f4ec, #d8e9f1 56%, #f5e4d7); }
+    .project-art::before { content: ""; position: absolute; width: 310px; height: 310px; border: 1px solid rgba(78, 89, 169, .14); border-radius: 50%; box-shadow: 0 0 0 24px rgba(255,255,255,.12), 0 0 0 55px rgba(255,255,255,.1); }
+    .project-art.health::before { border-color: rgba(50, 124, 101, .16); }
+    .project-art::after { content: "✳"; position: absolute; top: 24px; right: 12%; color: rgba(255,255,255,.75); font-size: 32px; }
+
+    .trust { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .trust-inner { min-height: 104px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .trust-label { max-width: 125px; color: #828891; font-size: 9px; line-height: 1.6; letter-spacing: .07em; text-transform: uppercase; }
+    .client { color: #777e88; font-size: 11px; font-weight: 650; letter-spacing: -.02em; white-space: nowrap; }
+
+    section { scroll-margin-top: 90px; }
+    .section { padding: 108px 0; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 35px; margin-bottom: 43px; }
+    .section-kicker { color: var(--blue); font-size: 10px; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+    h2 { margin: 13px 0 0; font-size: clamp(34px, 4vw, 47px); line-height: 1.08; letter-spacing: -.065em; font-weight: 650; }
+    .section-intro { max-width: 385px; margin: 0 0 4px; color: #727983; font-size: 12px; line-height: 1.8; }
+    .service-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .service-card { min-height: 220px; padding: 24px 21px; border: 1px solid #e8eae7; border-radius: 13px; background: #fbfcfa; transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+    .service-card:hover { transform: translateY(-5px); border-color: #d4d9ff; box-shadow: 0 14px 36px rgba(32, 42, 84, .07); }
+    .service-icon { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid #e5e7f2; border-radius: 11px; background: #f1f2ff; color: var(--blue); }
+    .service-icon svg { width: 19px; height: 19px; }
+    .service-card h3 { margin: 24px 0 9px; font-size: 14px; letter-spacing: -.025em; }
+    .service-card p { margin: 0; color: #777e88; font-size: 10px; line-height: 1.8; }
+
+    .work { padding: 97px 0 100px; background: #eeeff1; }
+    .work .section-heading { margin-bottom: 37px; }
+    .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .project { overflow: hidden; border-radius: 15px; background: #fff; }
+    .project-art { position: relative; height: 246px; overflow: hidden; display: grid; place-items: center; }
+    .project-art.finance { background: #dfe4ff; }
+    .project-art.health { background: #ddede8; }
+    .finance-ui { position: relative; width: 70%; max-width: 330px; padding: 18px; border: 1px solid rgba(255,255,255,.8); border-radius: 13px; background: rgba(255,255,255,.88); box-shadow: 0 16px 38px rgba(48, 62, 132, .14); transform: rotate(-4deg); }
+    .ui-top { display: flex; justify-content: space-between; color: #838997; font-size: 8px; }
+    .ui-balance { margin: 16px 0 3px; color: #252939; font-size: 24px; font-weight: 700; letter-spacing: -.06em; }
+    .ui-change { color: #39a37c; font-size: 8px; }
+    .chart { display: flex; height: 59px; align-items: end; gap: 5px; margin-top: 13px; }
+    .chart i { flex: 1; border-radius: 3px 3px 0 0; background: linear-gradient(#8090ff, #5268f5); }
+    .chart i:nth-child(1) { height: 35%; }.chart i:nth-child(2) { height: 49%; }.chart i:nth-child(3) { height: 41%; }.chart i:nth-child(4) { height: 67%; }.chart i:nth-child(5) { height: 55%; }.chart i:nth-child(6) { height: 79%; }.chart i:nth-child(7) { height: 63%; }.chart i:nth-child(8) { height: 95%; }.chart i:nth-child(9) { height: 74%; }.chart i:nth-child(10) { height: 100%; }
+    .health-ui { position: relative; width: 200px; height: 212px; border: 7px solid #20292e; border-bottom-width: 12px; border-radius: 27px; background: #f9fffc; box-shadow: 0 19px 40px rgba(31, 71, 58, .2); transform: rotate(5deg); }
+    .health-ui::before { content: ""; position: absolute; top: 6px; left: 50%; width: 43px; height: 5px; border-radius: 6px; background: #20292e; transform: translateX(-50%); }
+    .health-inner { padding: 29px 14px 12px; }
+    .health-label { color: #77877e; font-size: 7px; }
+    .health-title { margin: 6px 0 12px; font-size: 14px; font-weight: 700; letter-spacing: -.04em; }
+    .heart-box { height: 72px; display: grid; place-items: center; overflow: hidden; border-radius: 9px; background: #e0f2e9; }
+    .heart-line { width: 150px; height: 44px; }
+    .health-pills { display: flex; gap: 5px; margin-top: 10px; }
+    .health-pills i { height: 20px; flex: 1; border-radius: 6px; background: #edf3ee; }
+    .project-copy { display: flex; justify-content: space-between; align-items: center; padding: 19px 22px 21px; }
+    .project-copy h3 { margin: 0 0 5px; font-size: 14px; letter-spacing: -.035em; }
+    .project-copy p { margin: 0; color: #818790; font-size: 9px; }
+    .project-arrow { width: 31px; height: 31px; display: grid; place-items: center; border: 1px solid #e8e9ec; border-radius: 50%; color: #555c67; }
+    .project-arrow svg { width: 14px; height: 14px; }
+
+    .approach { padding: 104px 0; }
+    .approach-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 95px; align-items: start; }
+    .approach-copy { position: sticky; top: 118px; }
+    .approach-copy p { max-width: 360px; margin: 19px 0 26px; color: #727983; font-size: 12px; line-height: 1.8; }
+    .steps { border-top: 1px solid var(--line); }
+    .step { display: grid; grid-template-columns: 45px 1fr; gap: 18px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+    .step-num { color: #9298a0; font-size: 10px; font-weight: 700; }
+    .step h3 { margin: 0 0 7px; font-size: 14px; letter-spacing: -.025em; }
+    .step p { max-width: 390px; margin: 0; color: #777e87; font-size: 10px; line-height: 1.8; }
+
+    .cta { padding: 0 0 92px; }
+    .cta-panel { position: relative; overflow: hidden; display: flex; justify-content: space-between; align-items: center; gap: 35px; padding: 53px 60px; border-radius: 18px; background: #202449; color: white; }
+    .cta-panel::before, .cta-panel::after { content: ""; position: absolute; width: 320px; height: 320px; border: 1px solid rgba(168, 177, 255, .16); border-radius: 50%; pointer-events: none; }
+    .cta-panel::before { top: -200px; right: 140px; box-shadow: 0 0 0 35px rgba(168,177,255,.035), 0 0 0 70px rgba(168,177,255,.025); }
+    .cta-panel::after { right: -120px; bottom: -240px; }
+    .cta-content, .cta-action { position: relative; z-index: 1; }
+    .cta-kicker { color: #aeb8ff; font-size: 9px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .cta h2 { max-width: 530px; margin-top: 12px; font-size: 37px; }
+    .cta p { max-width: 430px; margin: 13px 0 0; color: #c3c6d6; font-size: 11px; line-height: 1.7; }
+    .cta-action .button { min-height: 48px; background: var(--lime); color: #202449; }
+    .cta-action .button:hover { background: white; }
+
+    footer { border-top: 1px solid var(--line); }
+    .footer-main { display: flex; align-items: center; justify-content: space-between; gap: 25px; padding: 25px 0; }
+    .footer-brand { color: #777e87; font-size: 10px; }
+    .footer-brand .brand { color: var(--ink); font-size: 16px; }
+    .footer-links { display: flex; align-items: center; gap: 24px; color: #737982; font-size: 10px; }
+    .footer-links a:hover { color: var(--blue); }
+    .copyright { padding: 14px 0 18px; border-top: 1px solid var(--line); color: #92979e; font-size: 9px; }
+
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
+      .visual-wrap { min-height: 420px; transform: scale(.95); }
+      .service-grid { grid-template-columns: repeat(2, 1fr); }
+      .approach-grid { gap: 45px; }
+      .cta-panel { padding: 45px 38px; }
+    }
+    @media (max-width: 650px) {
+      .container { width: min(100% - 38px, var(--container)); }
+      .announcement { padding: 0 10px; font-size: 9px; }
+      .nav { min-height: 68px; }
+      .menu-toggle { display: grid; place-items: center; }
+      .menu-toggle svg { width: 19px; height: 19px; }
+      .nav-links { position: absolute; top: 67px; left: 0; right: 0; display: none; align-items: stretch; gap: 0; padding: 8px 19px 17px; border-bottom: 1px solid var(--line); background: var(--paper); }
+      .nav-links.open { display: flex; flex-direction: column; }
+      .nav-links a:not(.nav-cta) { padding: 13px 4px; border-bottom: 1px solid var(--line); }
+      .nav-cta { margin-top: 13px; }
+      .hero { padding: 56px 0 48px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 8px; }
+      h1 { max-width: 480px; margin-top: 21px; font-size: clamp(54px, 13vw, 68px); }
+      .hero-copy { font-size: 13px; }
+      .hero-actions { margin-top: 24px; gap: 16px; }
+      .hero-proof { margin-top: 25px; }
+      .visual-wrap { min-height: unset; margin: 0 -10px -5px; transform: none; }
+      .hero-graphic { width: 100%; }
+      .trust-inner { min-height: unset; flex-wrap: wrap; justify-content: center; gap: 20px 27px; padding: 22px 0; }
+      .trust-label { width: 100%; max-width: none; text-align: center; }
+      .client { font-size: 10px; }
+      .section { padding: 75px 0; }
+      .section-heading { display: block; margin-bottom: 29px; }
+      .section-intro { margin-top: 16px; }
+      .service-grid { gap: 10px; }
+      .service-card { min-height: 205px; padding: 19px 16px; }
+      .service-card h3 { margin-top: 19px; font-size: 13px; }
+      .work { padding: 75px 0; }
+      .projects { grid-template-columns: 1fr; gap: 13px; }
+      .project-art { height: 220px; }
+      .approach { padding: 75px 0; }
+      .approach-grid { grid-template-columns: 1fr; gap: 25px; }
+      .approach-copy { position: static; }
+      .cta { padding-bottom: 67px; }
+      .cta-panel { display: block; padding: 35px 26px; }
+      .cta h2 { max-width: 400px; font-size: 32px; }
+      .cta-action { margin-top: 25px; }
+      .footer-main { align-items: flex-start; flex-direction: column; padding: 22px 0; }
+      .footer-links { flex-wrap: wrap; gap: 15px 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5 11.7 8.3 17.5 10l-5.8 1.7L10 17.5l-1.7-5.8L2.5 10l5.8-1.7L10 2.5Z" stroke="#d3f66b" stroke-width="1.4" stroke-linejoin="round"/></svg>
+    <span>Good ideas deserve great software.</span><strong>Let’s build yours.</strong>
+  </div>
+  <header>
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Aroha Softwares home">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 17 12 5l7 12M8.2 12h7.6" stroke="white" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span>aroha</span><span>softwares</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+      <div class="nav-links">
+        <a href="#services">What we do</a>
+        <a href="#work">Our work</a>
+        <a href="#approach">Our approach</a>
+        <a class="nav-cta" href="mailto:hello@arohasoftwares.com">Let’s talk <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span> A creative software studio for bold ideas</div>
+          <h1>Good ideas.<br>Wildly <span class="accent">well made.</span></h1>
+          <p class="hero-copy">We grow ambitious ideas into thoughtful digital products—combining design, engineering, and just the right amount of imagination.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="mailto:hello@arohasoftwares.com">Tell us what you’re dreaming up <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="text-link" href="#work">Take a look around <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+          <div class="hero-proof">
+            <span class="hero-proof-mark" aria-hidden="true">♥</span>
+            <span>Small studio. Big-hearted engineering.</span>
+          </div>
+        </div>
+        <div class="visual-wrap" aria-label="Illustration of a digital garden growing from a circuit-board island">
+          <div class="hero-graphic">
+            <svg viewBox="0 0 600 520" role="img" aria-labelledby="graphic-title graphic-desc">
+              <title id="graphic-title">Ideas take root in the Aroha digital garden</title>
+              <desc id="graphic-desc">A glowing plant grows from a floating isometric circuit island, surrounded by sketches of digital products.</desc>
+              <defs>
+                <linearGradient id="island-top" x1="135" y1="236" x2="441" y2="406" gradientUnits="userSpaceOnUse"><stop stop-color="#d3f66b"/><stop offset=".45" stop-color="#69d9c2"/><stop offset="1" stop-color="#9985fb"/></linearGradient>
+                <linearGradient id="island-left" x1="109" y1="322" x2="307" y2="454" gradientUnits="userSpaceOnUse"><stop stop-color="#484582"/><stop offset="1" stop-color="#292443"/></linearGradient>
+                <linearGradient id="island-right" x1="300" y1="331" x2="488" y2="452" gradientUnits="userSpaceOnUse"><stop stop-color="#64529e"/><stop offset="1" stop-color="#322748"/></linearGradient>
+                <linearGradient id="leaf-lime" x1="246" y1="128" x2="323" y2="223" gradientUnits="userSpaceOnUse"><stop stop-color="#e6ff93"/><stop offset="1" stop-color="#5bd9b2"/></linearGradient>
+                <linearGradient id="leaf-pink" x1="265" y1="112" x2="369" y2="208" gradientUnits="userSpaceOnUse"><stop stop-color="#ffbf9b"/><stop offset="1" stop-color="#f375a0"/></linearGradient>
+                <linearGradient id="leaf-violet" x1="213" y1="145" x2="314" y2="234" gradientUnits="userSpaceOnUse"><stop stop-color="#b8a2ff"/><stop offset="1" stop-color="#6568ed"/></linearGradient>
+                <linearGradient id="tile" x1="73" y1="176" x2="179" y2="262" gradientUnits="userSpaceOnUse"><stop stop-color="#fffef3"/><stop offset="1" stop-color="#e3e3ff"/></linearGradient>
+                <radialGradient id="garden-glow"><stop stop-color="#a684ff" stop-opacity=".34"/><stop offset="1" stop-color="#a684ff" stop-opacity="0"/></radialGradient>
+                <filter id="island-shadow" x="35" y="65" width="540" height="455" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feGaussianBlur in="SourceAlpha" stdDeviation="12"/><feOffset dy="17"/><feComponentTransfer><feFuncA type="linear" slope=".35"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              </defs>
+              <ellipse cx="301" cy="274" rx="236" ry="218" fill="url(#garden-glow)"/>
+              <g class="garden-orbit" fill="none" stroke="#c3c4e3" stroke-opacity=".28">
+                <ellipse cx="300" cy="262" rx="253" ry="130" transform="rotate(-14 300 262)" stroke-dasharray="2 9"/>
+                <ellipse cx="300" cy="262" rx="190" ry="220" transform="rotate(35 300 262)" stroke-dasharray="3 10"/>
+                <circle cx="71" cy="225" r="4" fill="#d3f66b" stroke="none"/>
+                <circle cx="514" cy="270" r="5" fill="#ff9a83" stroke="none"/>
+                <circle cx="302" cy="39" r="4" fill="#9de5d6" stroke="none"/>
+              </g>
+              <g filter="url(#island-shadow)">
+                <path d="m300 404 194-113v47L300 451Z" fill="url(#island-right)"/>
+                <path d="m300 404-194-113v47L300 451Z" fill="url(#island-left)"/>
+                <path d="m300 179 194 112-194 113-194-113Z" fill="url(#island-top)" stroke="#e2ffd0" stroke-opacity=".78" stroke-width="2"/>
+                <path d="m137 291 163 94 163-94M171 271l129 75 129-75M205 250l95 55 95-55M239 230l61 35 61-35" fill="none" stroke="#394471" stroke-opacity=".3" stroke-width="1.5"/>
+                <path d="m300 195 0 197M139 289l321 0M187 263l226 0M235 235l130 0" fill="none" stroke="#38436e" stroke-opacity=".26" stroke-width="1.4"/>
+                <path d="M174 295h44l17-10h39m90 28h36l17-10h27M251 347h27l13-8" fill="none" stroke="#faffd2" stroke-opacity=".9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="176" cy="295" r="4" fill="#fff2b0"/><circle cx="446" cy="303" r="4" fill="#fff2b0"/><circle cx="291" cy="339" r="4" fill="#fff2b0"/>
+              </g>
+              <g class="garden-stem" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M300 299c-7-31 12-46 2-75-9-24-5-46-2-70" stroke="#40527b" stroke-width="13"/>
+                <path d="M299 265c-36-14-51-35-57-61m61 38c30-16 45-36 50-60m-53 28c-25-19-33-36-35-54m36 102c29-6 44-20 55-39" stroke="#475c83" stroke-width="8"/>
+                <path d="M300 280c-9-30 9-44 1-71-7-21-3-37-1-55" stroke="#c7f082" stroke-opacity=".8" stroke-width="3"/>
+                <path d="M299 260c-30-13-42-31-48-52m51 37c25-14 39-30 45-50" stroke="#b9f1ce" stroke-opacity=".9" stroke-width="2.5"/>
+              </g>
+              <g filter="url(#island-shadow)">
+                <path class="garden-leaf" d="M300 182c-49-3-72-27-68-65 37 2 65 21 68 65Z" fill="url(#leaf-lime)" stroke="#e8ffc5" stroke-opacity=".75" stroke-width="2"/>
+                <path class="garden-leaf" d="M301 177c7-47 34-69 72-60-8 38-32 58-72 60Z" fill="url(#leaf-pink)" stroke="#ffd8c6" stroke-opacity=".72" stroke-width="2"/>
+                <path class="garden-leaf" d="M288 211c-46 17-77 5-91-30 35-14 69-5 91 30Z" fill="url(#leaf-violet)" stroke="#ded4ff" stroke-opacity=".75" stroke-width="2"/>
+                <path class="garden-leaf" d="M306 214c27-41 59-50 91-27-21 34-52 45-91 27Z" fill="url(#leaf-lime)" stroke="#e8ffc5" stroke-opacity=".75" stroke-width="2"/>
+                <path d="M300 179c-10-25-21-37-42-48m45 45c10-21 29-36 53-44m-69 78c-26-12-43-17-66-19m84 22c23-17 42-25 67-28" fill="none" stroke="#f8ffe1" stroke-opacity=".72" stroke-width="2"/>
+                <circle cx="300" cy="151" r="22" fill="#ffe17b" stroke="#fff5c3" stroke-width="3"/>
+                <circle cx="300" cy="151" r="9" fill="#fff7d5"/>
+              </g>
+              <g class="garden-card" filter="url(#island-shadow)" transform="rotate(-10 113 190)">
+                <rect x="50" y="150" width="126" height="90" rx="13" fill="url(#tile)"/>
+                <circle cx="69" cy="168" r="4" fill="#ff9a83"/><circle cx="82" cy="168" r="4" fill="#ffc76c"/><circle cx="95" cy="168" r="4" fill="#94d9c6"/>
+                <rect x="66" y="184" width="61" height="5" rx="2.5" fill="#343450" opacity=".8"/>
+                <path d="m67 218 16-8 13 4 14-13 14 8 16-12" fill="none" stroke="#825eff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <g class="garden-card card-two" filter="url(#island-shadow)" transform="rotate(8 476 177)">
+                <rect x="423" y="139" width="108" height="78" rx="14" fill="#fbf8ef"/>
+                <rect x="438" y="153" width="28" height="28" rx="9" fill="#d3f66b"/>
+                <path d="M445 167h14m-7-7v14" stroke="#292744" stroke-width="2" stroke-linecap="round"/>
+                <rect x="438" y="192" width="69" height="5" rx="2.5" fill="#36334d" opacity=".8"/>
+                <rect x="438" y="203" width="44" height="4" rx="2" fill="#bab8c5"/>
+              </g>
+              <g class="garden-card card-three" filter="url(#island-shadow)" transform="rotate(-5 471 355)">
+                <rect x="415" y="330" width="106" height="62" rx="13" fill="#d8c7ff"/>
+                <circle cx="437" cy="351" r="8" fill="#292744"/>
+                <path d="M434 351h6m-3-3v6" stroke="#d3f66b" stroke-width="1.6" stroke-linecap="round"/>
+                <rect x="453" y="349" width="52" height="5" rx="2.5" fill="#383550" opacity=".8"/>
+                <rect x="453" y="361" width="35" height="4" rx="2" fill="#89839e"/>
+              </g>
+              <text class="orbit-label" x="90" y="118" transform="rotate(-12 90 118)">IDEAS IN BLOOM</text>
+              <text class="orbit-label" x="220" y="487" transform="rotate(-3 220 487)">DESIGN · CODE · CARE</text>
+              <path d="m213 92 5 12 13 5-13 5-5 13-5-13-13-5 13-5 5-12Z" fill="#d3f66b"/>
+              <path d="m503 267 5 10 11 5-11 5-5 11-5-11-11-5 11-5 5-10Z" fill="#ff9a83"/>
+              <circle cx="209" cy="375" r="5" fill="#9de5d6"/>
+              <circle cx="377" cy="83" r="4" fill="#d9c6ff"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust">
+      <div class="container trust-inner">
+        <div class="trust-label">A better way<br>to build</div>
+        <div class="client">Human-centered</div>
+        <div class="client">Design + code</div>
+        <div class="client">AI-ready</div>
+        <div class="client">Built to scale</div>
+        <div class="client">Made with care</div>
+      </div>
+    </div>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-heading">
+          <div><div class="section-kicker">What we do</div><h2>Good thinking.<br>Great making.</h2></div>
+          <p class="section-intro">The right mix of people, perspective, and technical know-how to take your big idea from “what if?” to “what’s next?”</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h16v11H4zM8 20h8m-4-4v4M7.5 9h5m-5 3h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3>Digital products</h3><p>Useful, beautiful apps and platforms people actually love to use.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m8.5 8-4 4 4 4m7-8 4 4-4 4m-2.5-11-3 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3>Software engineering</h3><p>Robust, scalable software built with care and made to last.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3m-2.6-6.4-2.1 2.1m-8.6 8.6-2.1 2.1m0-12.8 2.1 2.1m8.6 8.6 2.1 2.1M15.5 8.5l-7 7m0-7 7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3>AI &amp; automation</h3><p>Practical intelligence that makes everyday work feel effortless.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 18.5V12m5 6.5V6m5 12.5v-9m5 9V3.5M2.5 20.5h19" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3>Product strategy</h3><p>A clear path from the opportunity in front of you to the product you need.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="work" id="work">
+      <div class="container">
+        <div class="section-heading">
+          <div><div class="section-kicker">Product concepts · made with purpose</div><h2>A glimpse of what’s possible.</h2></div>
+          <a class="text-link" href="mailto:hello@arohasoftwares.com">Have a project in mind? <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <div class="projects">
+          <article class="project">
+            <div class="project-art finance">
+              <div class="finance-ui">
+                <div class="ui-top"><span>aroha / finance concept</span><span>•••</span></div>
+                <div class="ui-balance">$248,390.50</div>
+                <div class="ui-change">↗ 12.8% this month</div>
+                <div class="chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              </div>
+            </div>
+            <div class="project-copy"><div><h3>Money, made clearer</h3><p>Concept · A calmer way to see your finances.</p></div><span class="project-arrow"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          </article>
+          <article class="project">
+            <div class="project-art health">
+              <div class="health-ui"><div class="health-inner"><div class="health-label">GOOD AFTERNOON, MAYA</div><div class="health-title">Your health, in rhythm.</div><div class="heart-box"><svg class="heart-line" viewBox="0 0 150 44" fill="none" aria-hidden="true"><path d="M0 24h31l8-1 7-12 9 25 10-19 7 7h29l8-1 7-11 8 24 8-12h18" stroke="#43a985" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="health-pills"><i></i><i></i><i></i></div></div></div>
+            </div>
+            <div class="project-copy"><div><h3>Health, in rhythm</h3><p>Concept · A more human health companion.</p></div><span class="project-arrow"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="approach" id="approach">
+      <div class="container approach-grid">
+        <div class="approach-copy">
+          <div class="section-kicker">Our approach</div>
+          <h2>Clear heads.<br>Open minds.<br>Solid software.</h2>
+          <p>Great work happens when the right people get curious, get together, and keep showing up. That’s how we work—with you, not just for you.</p>
+          <a class="text-link" href="mailto:hello@arohasoftwares.com">Meet your new team <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <div class="steps">
+          <article class="step"><div class="step-num">01 / LISTEN</div><div><h3>Start with the real question.</h3><p>We get close to your people, your business, and what success actually looks like—before we jump to solutions.</p></div></article>
+          <article class="step"><div class="step-num">02 / IMAGINE</div><div><h3>Find a smarter way forward.</h3><p>We bring the right ideas to the table, challenge assumptions, and shape a clear, practical plan together.</p></div></article>
+          <article class="step"><div class="step-num">03 / MAKE</div><div><h3>Build it beautifully. Build it right.</h3><p>Design and engineering move in sync. You see the work early, stay in the loop, and help make it better.</p></div></article>
+          <article class="step"><div class="step-num">04 / GROW</div><div><h3>Launch is a beginning, not an end.</h3><p>We learn from real people using real software—and keep improving what we’ve made, side by side.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="contact">
+      <div class="container">
+        <div class="cta-panel">
+          <div class="cta-content">
+            <div class="cta-kicker">The next move is yours</div>
+            <h2>Let’s make something meaningful.</h2>
+            <p>Tell us the big idea, the knotty challenge, or the thing you can’t stop thinking about. We’re listening.</p>
+          </div>
+          <div class="cta-action"><a class="button" href="mailto:hello@arohasoftwares.com">hello@arohasoftwares.com <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="#home"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 17 12 5l7 12M8.2 12h7.6" stroke="white" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>aroha</span><span>softwares</span></a>
+        <div style="margin-top:8px">Good ideas deserve great software.</div>
+      </div>
+      <div class="footer-links"><a href="#services">Services</a><a href="#work">Our work</a><a href="#approach">Approach</a><a href="mailto:hello@arohasoftwares.com">Get in touch</a></div>
+    </div>
+    <div class="container copyright">© 2026 Aroha Softwares. Thoughtfully made.</div>
+  </footer>
+
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation menu");
+      });
+    });
+  </script>
+</body>
+</html>
